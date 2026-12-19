@@ -66,13 +66,16 @@ export default function BookCard({
 							: 'bg-white/90 text-gray-400 border-gray-200 hover:text-red-500 hover:bg-white'
 					}`}
 					title={isLiked ? 'Bỏ yêu thích' : 'Yêu thích'}
+					aria-label={isLiked ? `Bỏ yêu thích ${title}` : `Yêu thích ${title}`}
+					aria-pressed={isLiked}
 				>
 					<Icon name='heart-solid' className="w-3.5 h-3.5" />
 				</button>
 			</div>
 
 			{/* Book Image */}
-			<Link to={path} className="block relative bg-gray-50/70 aspect-[3/4] border-b border-gray-100 overflow-hidden">
+			{/* Same target as the title link: skip it for keyboard and screen readers */}
+			<Link to={path} tabIndex={-1} aria-hidden="true" className="block relative bg-gray-50/70 aspect-[3/4] border-b border-gray-100 overflow-hidden">
 				<img
 					className="absolute inset-0 w-full h-full p-3 object-contain transition-transform duration-200 group-hover:scale-105"
 					src={imgError || !thumbnailUrl ? fallbackImg : thumbnailUrl}
@@ -113,21 +116,7 @@ export default function BookCard({
 						)}
 					</div>
 
-					<div className="flex items-center justify-between text-[11px] text-gray-500">
-						<div className="flex items-center gap-1">
-							<Icon name='star-solid' className="w-3.5 h-3.5 text-amber-400" />
-							<span className="font-medium text-gray-700">4.9</span>
-						</div>
-						<span>Đã bán {sold}</span>
-					</div>
-
-					{/* Progress bar */}
-					<div className="w-full bg-gray-100 rounded-full h-1 overflow-hidden">
-						<div
-							className="bg-orange-500 h-full rounded-full transition-all duration-300"
-							style={{ width: `${Math.min(Math.max((sold / 2000) * 100, 15), 100)}%` }}
-						/>
-					</div>
+					<p className="text-[11px] text-gray-500">Đã bán {sold}</p>
 				</div>
 
 				{/* Add to Cart button */}

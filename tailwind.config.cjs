@@ -19,6 +19,11 @@ module.exports = {
       },
       boxShadow: {
         'card': '0 2px 8px -2px rgba(0, 0, 0, 0.05)',
+        // Tailwind v4 name, used across the app
+        'xs': '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+      },
+      scale: {
+        '98': '.98',
       },
       borderRadius: {
         'image': '50%'

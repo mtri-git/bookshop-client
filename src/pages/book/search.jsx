@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { Link } from '../../components/Link'
@@ -8,6 +8,7 @@ import BookCard from '../../components/BookCard'
 import Pagination from '../../components/Pagination'
 import { HOME_PATH } from '../../constants/path'
 import Icon from '../../components/Icon'
+import { useModal } from '../../hooks/useModal'
 
 const CATEGORIES_LIST = [
 	'Tất cả',
@@ -44,6 +45,9 @@ export default function Search() {
 	const search = useSearch({ from: '/_main/search' })
 	const navigate = useNavigate()
 	const [mobileFilterOpen, setMobileFilterOpen] = useState(false)
+	const drawerRef = useRef(null)
+	// Escape, scroll lock, focus trap and focus restore for the mobile drawer
+	useModal(mobileFilterOpen, () => setMobileFilterOpen(false), drawerRef)
 
 	const { data, isPending, isError } = useQuery({ ...searchBooksQuery(search), placeholderData: keepPreviousData })
 	const books = data?.books ?? null
@@ -190,11 +194,20 @@ export default function Search() {
 							onClick={() => setMobileFilterOpen(false)}
 						/>
 						{/* Drawer */}
-						<div className="relative ml-auto w-80 max-w-[85vw] h-full bg-white shadow-2xl flex flex-col">
+						<div
+							ref={drawerRef}
+							role="dialog"
+							aria-modal="true"
+							aria-labelledby="mobile-filter-title"
+							tabIndex={-1}
+							className="relative ml-auto w-80 max-w-[85vw] h-full bg-white shadow-2xl flex flex-col focus:outline-none"
+						>
 							<div className="flex items-center justify-between px-5 py-4 border-b border-gray-200">
-								<h2 className="font-bold text-gray-900">Bộ lọc tìm kiếm</h2>
+								<h2 id="mobile-filter-title" className="font-bold text-gray-900">Bộ lọc tìm kiếm</h2>
 								<button
+									type="button"
 									onClick={() => setMobileFilterOpen(false)}
+									aria-label="Đóng bộ lọc"
 									className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 transition-colors"
 								>
 									<Icon name='x' className="w-5 h-5" />
